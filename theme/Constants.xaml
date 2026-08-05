@@ -1,0 +1,198 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!--
+        Scootr — Playnite Desktop theme constants.
+
+        Playnite falls back to its built-in defaults per FILE, not per KEY, so every
+        key present in the stock Constants.xaml must be redefined here or it is lost.
+        Key names and ordering below mirror the upstream default deliberately; only
+        values change. Keys added by this theme are grouped at the bottom.
+
+        Colors are sRGB conversions of the scootr.ca design system (OKLCH tokens in
+        scootr-astro/src/styles/global.css). WPF has no OKLCH.
+    -->
+
+    <!-- ── Type scale ───────────────────────────────────────────────── -->
+    <sys:Double x:Key="FontSizeSmall">12</sys:Double>
+    <sys:Double x:Key="FontSize">14</sys:Double>
+    <sys:Double x:Key="FontSizeLarge">16</sys:Double>
+    <sys:Double x:Key="FontSizeLarger">20</sys:Double>
+    <sys:Double x:Key="FontSizeLargest">30</sys:Double>
+
+    <!--
+        Comma-separated families are a WPF fallback chain, evaluated left to right.
+        Custom fonts must be installed in Windows font storage; a user without them
+        degrades to Segoe UI / Consolas rather than rendering nothing. See README.
+    -->
+    <FontFamily x:Key="FontFamily">Instrument Sans, Segoe UI, Trebuchet MS</FontFamily>
+    <FontFamily x:Key="MonospaceFontFamily">JetBrains Mono, Cascadia Mono, Consolas</FontFamily>
+
+    <!-- ── Metrics ──────────────────────────────────────────────────── -->
+    <Thickness x:Key="PopupBorderThickness">1</Thickness>
+    <Thickness x:Key="ControlBorderThickness">1</Thickness>
+    <sys:Double x:Key="EllipseBorderThickness">1</sys:Double>
+    <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>
+    <Thickness x:Key="SidebarItemPadding">8</Thickness>
+
+    <!-- ── Colors ───────────────────────────────────────────────────── -->
+    <Color x:Key="BlackColor">#FF000000</Color>
+    <Color x:Key="WhiteColor">#FFFFFFFF</Color>
+
+    <!--
+        Text tiers are pre-blended against base-100 (#020202) because Playnite's
+        constants are opaque. STYLE.md sets /55 as a hard WCAG AA floor computed
+        against these surfaces: do not take TextColorMuted below #818384.
+    -->
+    <Color x:Key="TextColor">#E8ECEE</Color>
+    <Color x:Key="TextColorDarker">#989A9B</Color>
+    <Color x:Key="TextColorDark">#FF000000</Color>
+
+    <Color x:Key="MainColor">#2A6B2A</Color>
+    <Color x:Key="MainColorDark">#020202</Color>
+
+    <!--
+        Upstream treats GlyphColor as the bright interactive tone and HoverColor as
+        its darker companion; that pairing is preserved rather than collapsing both
+        to one green, which would flatten hover feedback.
+    -->
+    <Color x:Key="HoverColor">#2A6B2A</Color>
+    <Color x:Key="GlyphColor">#4CAF50</Color>
+    <Color x:Key="HighlightGlyphColor">#884CAF50</Color>
+
+    <Color x:Key="PopupBackgroundColor">#070707</Color>
+    <Color x:Key="PopupBorderColor">#161616</Color>
+
+    <!--
+        Deviation from the plan's table: BackgroundToneColor drives TooltipBackgroundBrush,
+        so binding it to forest green produced saturated green tooltips against an
+        otherwise monochrome surface. Uses base-300 instead.
+    -->
+    <Color x:Key="BackgroundToneColor">#161616</Color>
+
+    <Color x:Key="GridItemBackgroundColor">#070707</Color>
+
+    <!--
+        Upstream sets PanelSeparatorColor to 40%-alpha MainColor. At 40% over #020202
+        that lands near #0A0A0A and is effectively invisible, so this is opaque
+        base-300 — the separator must read as lighter than the window.
+    -->
+    <Color x:Key="PanelSeparatorColor">#FF161616</Color>
+    <Color x:Key="WindowPanelSeparatorColor">#334CAF50</Color>
+
+    <Color x:Key="DataChangeNotifColor">#F5C800</Color>
+
+    <!-- ── Brushes ──────────────────────────────────────────────────── -->
+    <SolidColorBrush x:Key="ControlBackgroundBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="TextBrush" Color="{DynamicResource TextColor}" />
+    <SolidColorBrush x:Key="TextBrushDarker" Color="{DynamicResource TextColorDarker}" />
+    <SolidColorBrush x:Key="TextBrushDark" Color="{DynamicResource TextColorDark}" />
+    <SolidColorBrush x:Key="NormalBrush" Color="{DynamicResource MainColor}" />
+    <SolidColorBrush x:Key="NormalBrushDark" Color="{DynamicResource MainColorDark}" />
+    <SolidColorBrush x:Key="NormalBorderBrush" Color="#554CAF50" />
+    <SolidColorBrush x:Key="HoverBrush" Color="{DynamicResource HighlightGlyphColor}" />
+    <SolidColorBrush x:Key="GlyphBrush" Color="{DynamicResource GlyphColor}" />
+    <SolidColorBrush x:Key="HighlightGlyphBrush" Color="{DynamicResource HighlightGlyphColor}" />
+    <SolidColorBrush x:Key="PopupBorderBrush" Color="{DynamicResource PopupBorderColor}" />
+    <SolidColorBrush x:Key="TooltipBackgroundBrush" Color="{DynamicResource BackgroundToneColor}" />
+    <SolidColorBrush x:Key="ButtonBackgroundBrush" Color="#070707" />
+    <SolidColorBrush x:Key="GridItemBackgroundBrush" Color="{DynamicResource GridItemBackgroundColor}" />
+    <SolidColorBrush x:Key="PanelSeparatorBrush" Color="{DynamicResource PanelSeparatorColor}" />
+    <SolidColorBrush x:Key="WindowPanelSeparatorBrush" Color="{DynamicResource WindowPanelSeparatorColor}" />
+    <SolidColorBrush x:Key="PopupBackgroundBrush" Color="#070707" />
+    <SolidColorBrush x:Key="CheckBoxCheckMarkBkBrush" Color="{DynamicResource MainColorDark}" />
+    <SolidColorBrush x:Key="DataChangeNotifBrush" Color="{DynamicResource DataChangeNotifColor}" />
+
+    <SolidColorBrush x:Key="PositiveRatingBrush" Color="#4CAF50" />
+    <SolidColorBrush x:Key="NegativeRatingBrush" Color="#E62B34" />
+    <SolidColorBrush x:Key="MixedRatingBrush" Color="#F5C800" />
+
+    <SolidColorBrush x:Key="WarningBrush" Color="#E62B34" />
+
+    <LinearGradientBrush x:Key="ExpanderBackgroundBrush" StartPoint="-0.1,0.5" EndPoint="1.2,1">
+        <GradientStop Color="#FF2A6B2A" Offset="0" />
+        <GradientStop Color="#002A6B2A" Offset="0.7" />
+    </LinearGradientBrush>
+
+    <!-- Misspelling is upstream's and is the real key name. Do not "fix" it. -->
+    <LinearGradientBrush x:Key="WindowBackgourndBrush" StartPoint="0.5,-0.2" EndPoint="0.4,1">
+        <GradientStop Color="#0A0A0A" Offset="0" />
+        <GradientStop Color="{DynamicResource MainColorDark}" Offset="0.4" />
+    </LinearGradientBrush>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         Keys below are additions by this theme, not part of Playnite's
+         contract. Only files this theme overrides can consume them.
+         ══════════════════════════════════════════════════════════════ -->
+
+    <!--
+        Display face. Playnite has no display-font key, so this is applied
+        per-element in overridden XAML only — game titles, empty-state headings,
+        the sidebar wordmark. It must not leak into UI chrome.
+
+        WPF renders only the default instance of a variable font, so the static
+        Bricolage Grotesque ExtraBold cut is what gets installed. See README.
+    -->
+    <FontFamily x:Key="DisplayFontFamily">Bricolage Grotesque, Instrument Sans, Segoe UI</FontFamily>
+
+    <!-- Brand palette, literal hex from global.css :root (no conversion risk). -->
+    <Color x:Key="GreenForestColor">#2A6B2A</Color>
+    <Color x:Key="GreenBrightColor">#4CAF50</Color>
+    <Color x:Key="GoldBaseColor">#F5C800</Color>
+    <Color x:Key="GoldBrightColor">#FFD740</Color>
+    <Color x:Key="MintPaleColor">#C8E8DC</Color>
+    <Color x:Key="MintDimColor">#7AB8A8</Color>
+    <Color x:Key="BlueCyberColor">#00BCD4</Color>
+
+    <SolidColorBrush x:Key="GreenForestBrush" Color="{DynamicResource GreenForestColor}" />
+    <SolidColorBrush x:Key="GreenBrightBrush" Color="{DynamicResource GreenBrightColor}" />
+    <SolidColorBrush x:Key="GoldBaseBrush" Color="{DynamicResource GoldBaseColor}" />
+    <SolidColorBrush x:Key="GoldBrightBrush" Color="{DynamicResource GoldBrightColor}" />
+    <SolidColorBrush x:Key="MintPaleBrush" Color="{DynamicResource MintPaleColor}" />
+    <SolidColorBrush x:Key="MintDimBrush" Color="{DynamicResource MintDimColor}" />
+
+    <!-- Surface tokens, for overridden views that need the ladder explicitly. -->
+    <Color x:Key="Base100Color">#020202</Color>
+    <Color x:Key="Base200Color">#070707</Color>
+    <Color x:Key="Base300Color">#161616</Color>
+    <SolidColorBrush x:Key="Base100Brush" Color="{DynamicResource Base100Color}" />
+    <SolidColorBrush x:Key="Base200Brush" Color="{DynamicResource Base200Color}" />
+    <SolidColorBrush x:Key="Base300Brush" Color="{DynamicResource Base300Color}" />
+
+    <!-- Metadata tier (/55). The WCAG AA floor — nothing readable goes below this. -->
+    <Color x:Key="TextColorMuted">#818384</Color>
+    <SolidColorBrush x:Key="TextBrushMuted" Color="{DynamicResource TextColorMuted}" />
+
+    <!-- Decorative-only tint, exempt from the /55 floor: empty ☆ glyphs, hairline
+         separators, faint icon accents. Never use for text that carries meaning. -->
+    <SolidColorBrush x:Key="TextBrushDecorative" Color="#333536" />
+
+    <!-- .text-gradient — 135deg green-bright → gold-base → mint-pale. -->
+    <LinearGradientBrush x:Key="TextGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#4CAF50" Offset="0" />
+        <GradientStop Color="#F5C800" Offset="0.5" />
+        <GradientStop Color="#C8E8DC" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- .text-gradient-gold — 135deg gold-base → gold-bright. -->
+    <LinearGradientBrush x:Key="TextGradientGoldBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#F5C800" Offset="0" />
+        <GradientStop Color="#FFD740" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- .divider-gradient — horizontal hairline, transparent → green → gold → transparent.
+         Pair with a 1px-high element. -->
+    <LinearGradientBrush x:Key="DividerGradientBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#002A6B2A" Offset="0" />
+        <GradientStop Color="#FF2A6B2A" Offset="0.35" />
+        <GradientStop Color="#FFF5C800" Offset="0.65" />
+        <GradientStop Color="#00F5C800" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Eyebrow / section labels: mono, 11px, uppercase, tracked 0.28em.
+         WPF has no letter-spacing; the tracking workaround is still open (see plan).
+         This key carries only the size so label sites stay consistent meanwhile. -->
+    <sys:Double x:Key="FontSizeEyebrow">11</sys:Double>
+
+</ResourceDictionary>

@@ -1,0 +1,40 @@
+# Scootr — ThemeOptions presets
+#
+# Read by the ThemeOptions extension (ashpynov), which must be installed for any
+# of this to surface. Without it the theme simply uses its built-in defaults —
+# nothing here is required for the theme to work.
+#
+# ThemeOptions loads resources in this order, last wins:
+#   1. the theme's own XAML   2. selected preset Files   3. localization
+#   4. preset Constants       5. user Variables
+#
+# Preset files therefore only need to redefine the keys they actually change.
+# Brushes bound with DynamicResource to a Color key (NormalBrush -> MainColor,
+# GlyphBrush -> GlyphColor, HoverBrush -> HighlightGlyphColor) follow the colour
+# automatically; brushes with literal colours have to be restated.
+#
+# ThemeModifier (Lacro59) can also write these same keys. The intended order is
+# preset first, ThemeModifier as a per-key override on top — see README.
+
+Presets:
+  Accent:
+    Name: "Accent colour"
+    Presets:
+      green:
+        Name: "Green"
+        # Default preset — no Files, uses Constants.xaml as shipped.
+
+      gold:
+        Name: "Gold"
+        Files:
+          - "Presets/Accent/Gold.xaml"
+
+      mint:
+        Name: "Mint"
+        Files:
+          - "Presets/Accent/Mint.xaml"
+
+# Variables (user-tunable settings such as grain-overlay opacity or glow toggles)
+# are intentionally absent for now. A Variable that no view consumes shows up as
+# a control that visibly does nothing, so these get added alongside the views
+# that read them, not before.

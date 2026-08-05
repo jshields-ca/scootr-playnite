@@ -1,0 +1,25 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Mint accent preset. Shifts only the interactive accent role; the brand
+        palette keys and semantic rating brushes stay fixed.
+
+        Glyph uses mint-dim (#7AB8A8) rather than mint-pale (#C8E8DC) — pale mint
+        against #020202 reads almost white and stops registering as an accent.
+    -->
+
+    <Color x:Key="MainColor">#2E6B5C</Color>
+    <Color x:Key="HoverColor">#2E6B5C</Color>
+    <Color x:Key="GlyphColor">#7AB8A8</Color>
+    <Color x:Key="HighlightGlyphColor">#887AB8A8</Color>
+    <Color x:Key="WindowPanelSeparatorColor">#337AB8A8</Color>
+
+    <SolidColorBrush x:Key="NormalBorderBrush" Color="#557AB8A8" />
+
+    <LinearGradientBrush x:Key="ExpanderBackgroundBrush" StartPoint="-0.1,0.5" EndPoint="1.2,1">
+        <GradientStop Color="#FF2E6B5C" Offset="0" />
+        <GradientStop Color="#002E6B5C" Offset="0.7" />
+    </LinearGradientBrush>
+
+</ResourceDictionary>
