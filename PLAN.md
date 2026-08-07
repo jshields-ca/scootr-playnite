@@ -9,7 +9,7 @@ A working tracker for the Scootr Playnite desktop theme — what's still open, w
 Nothing here blocks the next build step. These are things only Jeremy can decide, supply, or see.
 
 - [ ] **Confirm bundled fonts actually render.** Select Scootr in Playnite and check that body text is Instrument Sans, not Segoe UI. The `/Fonts/#Family` folder-form URI is standard WPF and Playnite's own file-scoped variant demonstrably works, but the folder form is unverified in Playnite's loading context. If type looks wrong this is a one-line fix — say so.
-- [ ] **Letter-spacing approach** (see *Design constraints*). WPF has no `letter-spacing` and the `0.28em` eyebrow tracking appears at nearly every mono label site, so it wants deciding once, before the styles multiply. Options: pre-spaced literal strings (cheap, ugly, fine for a handful of static labels) or an attached behaviour that rewrites the text run (clean, reusable, more upfront work). Recommendation is the attached behaviour given how many sites it hits.
+- [x] **Letter-spacing approach** — resolved, and not the way it was first proposed. An attached behaviour was recommended, but **themes cannot ship assemblies** (see *Design constraints*), so behaviours, code-behind, and custom converters are all unavailable. Pre-spaced literal strings are the only dependency-free option. This turns out to be sufficient rather than merely tolerable: every tracked label in the design is a static authored string (`THE BLUEPRINT`, `OVERALL SCORE`, section headings), and no bound/dynamic text carries tracking. Nothing is lost.
 - [ ] **Steam Reviews Viewer source name.** Helium refers to this add-on as "Review Viewer"; the extension collection calls it "Steam Reviews Viewer". The `SourceName_ElementName` prefix must match exactly. Easiest confirmation is from a Playnite install with it enabled.
 - [ ] **Grain overlay tile.** `.grain-overlay` uses an SVG `fractalNoise` filter with `mix-blend-mode: overlay`, neither of which WPF has. Plan is a pre-rendered seamless noise PNG applied as a tiled `ImageBrush` at low opacity. It will read flatter than the web version — worth a look before it goes everywhere.
 
@@ -42,7 +42,7 @@ The substance of the work is translating scootr.ca's CSS design system into WPF.
 |---|---|---|
 | OKLCH colours | sRGB hex only | Pre-converted in `Constants.xaml` |
 | Variable fonts | Renders default instance only | Static instances bundled in `theme/Fonts/` |
-| `letter-spacing: 0.28em` | No such property | **Open** — see Open Items |
+| `letter-spacing: 0.28em` | No such property | Pre-spaced literal strings — every tracked label is static |
 | `.grain-overlay` (SVG filter + blend mode) | Neither exists | Tiled noise PNG; will read flatter |
 | `.btn-shard` `clip-path` | No clip-path | `ControlTemplate` over a stretched `PathGeometry` |
 | `backdrop-blur-md` | Unavailable to themes | Dropped; flat opaque `base-100` |
@@ -52,6 +52,8 @@ Translating cleanly: `.text-gradient` → `LinearGradientBrush` as `Foreground`;
 **Contrast floor.** Muted text sits at `#818384`. That is a computed WCAG AA threshold against this theme's near-black surfaces, not a preference — `STYLE.md` documents a previously shipped sitewide failure here. Nothing readable goes below it.
 
 **Typography split.** Mono for anything machine-stated (numerals, units, eyebrow labels, metadata labels); sans for anything human-written; display for headline moments only. Mono earns its place on stat rows specifically — tabular figures keep GameActivity, HowLongToBeat, and Steam player counts aligned.
+
+> ⚠️ **Themes cannot ship assemblies.** Playnite's docs are explicit that third-party assemblies can't be distributed inside a `.pthm`. That rules out code-behind, attached behaviours, and custom `IValueConverter`s — **everything must be pure XAML**. Where logic seems unavoidable, the options are a static-markup workaround, a converter borrowed from an installed add-on such as ThemeExtras (which makes that add-on a hard dependency), or dropping the effect. `Theme.csproj`/`Theme.sln` in the scaffold are for Blend design-time only and compile nothing into the theme.
 
 **Never rename `PART_`-prefixed elements.** That prefix is how the theme engine identifies a control's function; renaming silently disables wired-up behaviour.
 

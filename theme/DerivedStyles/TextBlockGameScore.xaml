@@ -1,7 +1,21 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    
+
+    <!--
+        Game score readout — critic/user/community scores in the details view.
+
+        The rating brushes this keys off (Positive/Mixed/Negative) are already
+        repointed in Constants.xaml and reach the stock style through
+        DynamicResource, so colour alone would not justify overriding this file.
+
+        The override exists for the numerals: a score is machine-stated, so it
+        takes the mono face per the typography rule. That also buys tabular
+        figures, which keep scores aligned when several sit in a column.
+    -->
+
     <Style x:Key="TextBlockGameScore" TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+        <Setter Property="FontFamily" Value="{DynamicResource MonospaceFontFamily}" />
+        <Setter Property="FontWeight" Value="Bold" />
         <Style.Triggers>
             <Trigger Property="Tag" Value="{x:Static ScoreRating.Positive}">
                 <Setter Property="Foreground" Value="{DynamicResource PositiveRatingBrush}" />
@@ -14,4 +28,5 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+
 </ResourceDictionary>

@@ -13,6 +13,8 @@
     <Color x:Key="HoverColor">#2E6B5C</Color>
     <Color x:Key="GlyphColor">#7AB8A8</Color>
     <Color x:Key="HighlightGlyphColor">#887AB8A8</Color>
+    <Color x:Key="GlyphColorBright">#8BD2C0</Color>
+    <Color x:Key="GlyphColorDim">#74AFA0</Color>
     <Color x:Key="WindowPanelSeparatorColor">#337AB8A8</Color>
 
     <SolidColorBrush x:Key="NormalBorderBrush" Color="#557AB8A8" />

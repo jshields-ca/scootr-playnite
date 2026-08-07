@@ -68,6 +68,16 @@
     <Color x:Key="GlyphColor">#4CAF50</Color>
     <Color x:Key="HighlightGlyphColor">#884CAF50</Color>
 
+    <!--
+        .btn-shard uses filter: brightness(1.14) on hover and 0.95 on press.
+        WPF has no brightness effect, and a white overlay would spill past the
+        button's beveled corners, so the accent is pre-brightened here instead.
+        Accent presets must override these alongside GlyphColor or hover states
+        revert to green. See Presets/Accent/.
+    -->
+    <Color x:Key="GlyphColorBright">#56C75B</Color>
+    <Color x:Key="GlyphColorDim">#48A64C</Color>
+
     <Color x:Key="PopupBackgroundColor">#070707</Color>
     <Color x:Key="PopupBorderColor">#161616</Color>
 
@@ -100,6 +110,8 @@
     <SolidColorBrush x:Key="NormalBorderBrush" Color="#554CAF50" />
     <SolidColorBrush x:Key="HoverBrush" Color="{DynamicResource HighlightGlyphColor}" />
     <SolidColorBrush x:Key="GlyphBrush" Color="{DynamicResource GlyphColor}" />
+    <SolidColorBrush x:Key="GlyphBrightBrush" Color="{DynamicResource GlyphColorBright}" />
+    <SolidColorBrush x:Key="GlyphDimBrush" Color="{DynamicResource GlyphColorDim}" />
     <SolidColorBrush x:Key="HighlightGlyphBrush" Color="{DynamicResource HighlightGlyphColor}" />
     <SolidColorBrush x:Key="PopupBorderBrush" Color="{DynamicResource PopupBorderColor}" />
     <SolidColorBrush x:Key="TooltipBackgroundBrush" Color="{DynamicResource BackgroundToneColor}" />

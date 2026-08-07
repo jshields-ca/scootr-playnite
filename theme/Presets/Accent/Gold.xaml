@@ -14,6 +14,8 @@
     <Color x:Key="HoverColor">#7A6200</Color>
     <Color x:Key="GlyphColor">#F5C800</Color>
     <Color x:Key="HighlightGlyphColor">#88F5C800</Color>
+    <Color x:Key="GlyphColorBright">#FFE400</Color>
+    <Color x:Key="GlyphColorDim">#E9BE00</Color>
     <Color x:Key="WindowPanelSeparatorColor">#33F5C800</Color>
 
     <SolidColorBrush x:Key="NormalBorderBrush" Color="#55F5C800" />
