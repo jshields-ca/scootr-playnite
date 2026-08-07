@@ -1,0 +1,8 @@
+# Blend / Visual Studio
+.vs/
+obj/
+bin/
+*.user
+
+# Toolbox packaging output
+*.pthm

@@ -14,17 +14,19 @@ A [Playnite](https://playnite.link/) **Desktop mode** theme carrying the [scootr
 
 ## Fonts
 
-Playnite themes cannot reliably ship fonts inside a `.pthm` package, so these are installed into Windows font storage:
+**Nothing to install.** The theme bundles its own fonts in `theme/Fonts/` and references them by theme-relative URI — the same mechanism Playnite's default theme uses for its `icofont.ttf`.
 
-| Role | Family | Cut |
+| Role | Family | Bundled cuts |
 |---|---|---|
-| UI / body | [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans) | Regular, Medium |
+| UI / body | [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans) | Regular (400), Medium (500) |
 | Numerals, labels, metadata | [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | Regular (400), Bold (700) |
-| Display headings | [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) | ExtraBold, Bold |
+| Display headings | [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) | Bold (700), ExtraBold (800) |
 
-Install **static** cuts, not the variable versions — WPF ignores OpenType variable axes and renders only a variable font's default instance.
+All three are [SIL Open Font License](https://openfontlicense.org/) — redistribution is permitted, and each license ships alongside its font in `theme/Fonts/`.
 
-Without them the theme falls back to Segoe UI / Cascadia Mono and remains fully usable; it just loses its typographic character.
+WPF ignores OpenType variable axes, rendering only a variable font's default instance, so these are **static instances** generated from the variable sources with `fontTools`. Bricolage Grotesque was instanced at `opsz=24` to match the 20–30px heading range rather than its 96pt poster-scale default.
+
+Every family also declares a fallback chain (installed copy → system face), so the theme stays legible even if the bundled files fail to resolve.
 
 ### The sans/mono split
 

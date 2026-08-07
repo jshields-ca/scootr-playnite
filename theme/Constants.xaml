@@ -22,12 +22,19 @@
     <sys:Double x:Key="FontSizeLargest">30</sys:Double>
 
     <!--
-        Comma-separated families are a WPF fallback chain, evaluated left to right.
-        Custom fonts must be installed in Windows font storage; a user without them
-        degrades to Segoe UI / Consolas rather than rendering nothing. See README.
+        Fonts ship with the theme in Fonts/ and are referenced by theme-relative URI,
+        the same mechanism Playnite's own default theme uses for icofont.ttf
+        (GlobalResources.xaml). No user installation required.
+
+        The folder form (/Fonts/#Family) exposes every face in the directory, so
+        FontWeight resolves against the bundled cuts; a file-scoped URI would pin
+        one weight and force WPF to synthesise the rest.
+
+        Comma-separated entries are a WPF fallback chain evaluated left to right —
+        an installed copy or a system face still covers us if the bundle fails.
     -->
-    <FontFamily x:Key="FontFamily">Instrument Sans, Segoe UI, Trebuchet MS</FontFamily>
-    <FontFamily x:Key="MonospaceFontFamily">JetBrains Mono, Cascadia Mono, Consolas</FontFamily>
+    <FontFamily x:Key="FontFamily">/Fonts/#Instrument Sans, Instrument Sans, Segoe UI, Trebuchet MS</FontFamily>
+    <FontFamily x:Key="MonospaceFontFamily">/Fonts/#JetBrains Mono, JetBrains Mono, Cascadia Mono, Consolas</FontFamily>
 
     <!-- ── Metrics ──────────────────────────────────────────────────── -->
     <Thickness x:Key="PopupBorderThickness">1</Thickness>
@@ -131,10 +138,12 @@
         per-element in overridden XAML only — game titles, empty-state headings,
         the sidebar wordmark. It must not leak into UI chrome.
 
-        WPF renders only the default instance of a variable font, so the static
-        Bricolage Grotesque ExtraBold cut is what gets installed. See README.
+        Bundled as static Bold (700) and ExtraBold (800) instances. WPF ignores
+        OpenType variable axes, so these were instanced from the variable source
+        at opsz=24 — matched to our 20-30px heading range rather than the font's
+        own 96pt default, which is drawn for poster scale.
     -->
-    <FontFamily x:Key="DisplayFontFamily">Bricolage Grotesque, Instrument Sans, Segoe UI</FontFamily>
+    <FontFamily x:Key="DisplayFontFamily">/Fonts/#Bricolage Grotesque, Bricolage Grotesque, Instrument Sans, Segoe UI</FontFamily>
 
     <!-- Brand palette, literal hex from global.css :root (no conversion risk). -->
     <Color x:Key="GreenForestColor">#2A6B2A</Color>
